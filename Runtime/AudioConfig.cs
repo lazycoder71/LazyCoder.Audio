@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using Alchemy.Inspector;
+using LazyCoder.Core;
 using UnityEngine;
 
 namespace LazyCoder.Audio
@@ -18,14 +19,14 @@ namespace LazyCoder.Audio
         [Title("3D Settings")]
         [SerializeField] private bool _is3D;
 
-        [ShowIf("@_is3D")]
+        [ShowIf(nameof(_is3D))]
         [MinMaxSlider(0f, 500f, ShowFields = true)]
         [SerializeField] private Vector2 _distance = new Vector2(1f, 10f);
 
         [Title("Pitch Settings")]
         [SerializeField] private bool _pitchVariation;
 
-        [ShowIf("@_pitchVariation")]
+        [ShowIf(nameof(_pitchVariation))]
         [MinMaxSlider(-3f, 3f, ShowFields = true)]
         [SerializeField] private Vector2 _pitchVariationRange = new Vector2(1.0f, 1.0f);
 

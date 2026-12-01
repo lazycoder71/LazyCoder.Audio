@@ -2,6 +2,7 @@
     "name": "LazyCoder.Audio",
     "rootNamespace": "LazyCoder.Audio",
     "references": [
+        "Alchemy",
         "LazyCoder.Core",
         "UniTask",
         "DOTween.Modules"
