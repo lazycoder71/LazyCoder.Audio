@@ -1,4 +1,4 @@
-﻿using Alchemy.Inspector;
+﻿using LazyCoder.Inspector;
 using LazyCoder.Core;
 using UnityEngine;
 
