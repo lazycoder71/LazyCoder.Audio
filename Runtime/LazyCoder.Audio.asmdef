@@ -3,7 +3,6 @@
     "rootNamespace": "LazyCoder.Audio",
     "references": [
         "LazyCoder.Core",
-        "UniTask",
         "DOTween.Modules"
     ],
     "includePlatforms": [],

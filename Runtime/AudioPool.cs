@@ -20,13 +20,32 @@ namespace LazyCoder.Audio
         {
             var obj = new GameObject(nameof(AudioPlayer));
             Object.DontDestroyOnLoad(obj);
-            return obj.AddComponent<AudioSource>();
+
+            var source = obj.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+
+            return source;
         }
 
-        private static void OnGet(AudioSource source) => source.gameObject.SetActive(true);
+        // A source destroyed from outside is handed out as is: AudioManager drops it and takes another
+        private static void OnGet(AudioSource source)
+        {
+            if (source)
+                source.gameObject.SetActive(true);
+        }
 
-        private static void OnRelease(AudioSource source) => source.gameObject.SetActive(false);
+        private static void OnRelease(AudioSource source)
+        {
+            // A pooled source must not keep its last clip's audio data alive
+            source.clip = null;
+            source.gameObject.SetActive(false);
+        }
 
-        private static void OnDestroy(AudioSource source) => Object.Destroy(source.gameObject);
+        // Sources left from an earlier Play session (no domain reload) are already destroyed
+        private static void OnDestroy(AudioSource source)
+        {
+            if (source)
+                Object.Destroy(source.gameObject);
+        }
     }
 }

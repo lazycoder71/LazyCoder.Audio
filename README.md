@@ -31,3 +31,34 @@ Requires [LazyCoder.Core](https://github.com/lazycoder71/LazyCoder.Core), which 
 ```
 https://github.com/lazycoder71/LazyCoder.Core.git
 ```
+
+# Usage
+
+Create an `AudioConfig` from clips (select them, then `LazyCoder/Audio/Create config from audio file`), then:
+
+```csharp
+// One-shot sound; several clips in the config are picked at random, never the same one twice in a row
+AudioManager.Play(config);
+
+// 3D sound following a transform, stopped when the transform is destroyed
+AudioManager.Play(config).BindTo(transform);
+
+// Loop kept as a handle
+AudioPlayer loop = AudioManager.Play(config, isLoop: true).FadeIn(0.3f);
+loop.FadeOut(0.3f); // stops when the fade ends
+
+// Single music channel with crossfade
+AudioManager.PlayMusic(musicConfig, fadeDuration: 1f);
+AudioManager.StopMusic();
+
+// Global control
+AudioManager.VolumeSound.Value = 0.5f;
+AudioManager.PauseAll(AudioCategory.Sound);
+AudioManager.StopAll(AudioCategory.Sound);
+```
+
+- `Play` never returns null: when nothing plays (no clip, or skipped by the config's **Min Interval**) it returns `AudioPlayer.None`, and every call on a stopped handle does nothing. Check `IsValid` if it matters.
+- **Max Instances** stops the oldest instance of the config to make room for a new one; **Min Interval** skips plays closer together than it. Both are off at 0.
+- 3D configs default to a Linear rolloff, silent at max distance (Unity's Logarithmic never reaches silence).
+- Fades run on unscaled time, so they keep going while `Time.timeScale` is 0.
+- `Stop()` and `Dispose()` both stop playback and return the `AudioSource` to the pool; don't keep using `Source` afterwards.
